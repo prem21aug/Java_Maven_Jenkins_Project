@@ -34,6 +34,21 @@ jobs:
       with:
         name: myapp
         path: target/*.war
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment: production
+
+    steps:
+      # Download WAR Artifact
+      - name: Download WAR artifact
+        uses: action/download-artifact@v4
+        with:
+          name:  myapp
+      
+ 
+  
       
 
 
